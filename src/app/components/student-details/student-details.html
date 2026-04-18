@@ -1,0 +1,78 @@
+<div class="student-details-container">
+  <div *ngIf="student; else noStudent" class="fade-in">
+    
+    <div class="header-section">
+      <a routerLink="/students" class="btn-back">← Back to Students</a>
+      <h1>Student Profile</h1>
+    </div>
+
+    <div class="table-container">
+      <table class="vertical-table">
+        <tbody>
+          <tr class="table-group-header">
+            <th colspan="2">Personal Information</th>
+          </tr>
+          <tr>
+            <td class="label">Full Name</td>
+            <td class="value">{{ student.firstName }} {{ student.lastName }}</td>
+          </tr>
+          <tr>
+            <td class="label">Age</td>
+            <td class="value">{{ student.age }} Years</td>
+          </tr>
+          <tr>
+            <td class="label">Email Address</td>
+            <td class="value email-text">{{ student.email }}</td>
+          </tr>
+          <tr>
+            <td class="label">Gender</td>
+            <td class="value">{{ student.gender }}</td>
+          </tr>
+
+          <tr class="table-group-header">
+            <th colspan="2">Academic Status</th>
+          </tr>
+          <tr>
+            <td class="label">Department</td>
+            <td class="value">{{ student.department }}</td>
+          </tr>
+          <tr>
+            <td class="label">Current Level</td>
+            <td class="value">Level {{ student.level }}</td>
+          </tr>
+          <tr>
+            <td class="label">GPA Score</td>
+            <td class="value">
+              <span class="gpa-pill" [class.high]="student.GPA >= 3.5" [class.low]="student.GPA < 2.5">
+                {{ student.GPA }} / 4.0
+              </span>
+            </td>
+          </tr>
+
+          <tr class="table-group-header">
+            <th colspan="2">Contact & Location</th>
+          </tr>
+          <tr>
+            <td class="label">Address</td>
+            <td class="value">{{ student.address || 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="label">City & Country</td>
+            <td class="value">{{ student.city }}, {{ student.country }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="action-footer">
+      <button [routerLink]="['/edit-student', student.id]" class="btn-edit">Edit Student Information</button>
+    </div>
+  </div>
+
+  <ng-template #noStudent>
+    <div class="error-state">
+      <h2>Student Not Found</h2>
+      <a routerLink="/students" class="btn-back">Return to List</a>
+    </div>
+  </ng-template>
+</div>

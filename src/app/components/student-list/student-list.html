@@ -1,0 +1,90 @@
+<div class="student-list-container">
+  <h2>Students List</h2>
+  
+  <div class="actions-bar">
+    <a routerLink="/add-student" class="btn btn-primary">Add New Student</a>
+    <div class="search-box">
+      <input type="text" placeholder="Search students..." class="search-input" (input)="onSearch($event)">
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Level</th>
+          <th>GPA</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredStudents$ | async">
+          <td>{{ student.id }}</td>
+          <td>{{ student.firstName }} {{ student.lastName }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.department }}</td>
+          <td>{{ student.level }}</td>
+          <td>{{ student.GPA }}</td>
+          <td>
+            <span class="status-badge" [class.active]="student.isActive" [class.inactive]="!student.isActive">
+              {{ student.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <a [routerLink]="['/student', student.id]" class="btn btn-sm btn-info">View</a>
+              <button (click)="onDelete(student.id)" class="btn btn-sm btn-danger">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Card View -->
+  <div class="mobile-card-view">
+    <div *ngFor="let student of filteredStudents$ | async" class="student-card">
+      <div class="student-card-header">
+        <div>
+          <div class="student-name">{{ student.firstName }} {{ student.lastName }}</div>
+          <div class="student-id">ID: {{ student.id }}</div>
+        </div>
+        <span class="status-badge" [class.active]="student.isActive" [class.inactive]="!student.isActive">
+          {{ student.isActive ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+      <div class="student-info">
+        <div class="info-row">
+          <span class="info-label">Email:</span>
+          <span class="info-value">{{ student.email }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Department:</span>
+          <span class="info-value">{{ student.department }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Level:</span>
+          <span class="info-value">{{ student.level }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">GPA:</span>
+          <span class="info-value">{{ student.GPA }}</span>
+        </div>
+      </div>
+      <div class="student-actions">
+        <a [routerLink]="['/student', student.id]" class="btn btn-info">View</a>
+        <button (click)="onDelete(student.id)" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="(filteredStudents$ | async)?.length === 0" class="no-students">
+    <p *ngIf="searchTerm">No students found matching "{{ searchTerm }}".</p>
+    <p *ngIf="!searchTerm">No students found. <a routerLink="/add-student">Add your first student!</a></p>
+  </div>
+</div>

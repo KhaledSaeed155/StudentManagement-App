@@ -1,31 +1,81 @@
-<nav>
+<header class="navbar">
   <div class="nav-container">
-    <h2>Student Management</h2>
 
-    <button class="mobile-menu-toggle" 
-            [class.active]="isMobileMenuOpen" 
-            (click)="toggleMobileMenu()" 
-            aria-label="Toggle menu">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
+    <!-- Brand / Logo -->
+    <a routerLink="/home" class="nav-brand" (click)="closeMobileMenu()" aria-label="EduTrack home">
+      <!-- SVG Logo Mark -->
+      <div class="brand-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="url(#logoGrad)"/>
+          <!-- Graduation cap shape -->
+          <path d="M16 8L6 13l10 5 10-5-10-5z" fill="white" opacity="0.95"/>
+          <path d="M10 15.5v5c0 0 2.5 3 6 3s6-3 6-3v-5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+          <line x1="26" y1="13" x2="26" y2="19" stroke="white" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="26" cy="20" r="1.2" fill="white" opacity="0.8"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">EduTrack</span>
+        <span class="brand-tagline">Student Management</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="nav-links" [class.open]="isMobileMenuOpen" aria-label="Main navigation">
+      <a routerLink="/home"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact: true}"
+         (click)="closeMobileMenu()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Dashboard
+      </a>
+
+      <a routerLink="/students"
+         routerLinkActive="active"
+         (click)="closeMobileMenu()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        Students
+      </a>
+
+      <a routerLink="/add-student"
+         routerLinkActive="active"
+         (click)="closeMobileMenu()"
+         class="nav-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add Student
+      </a>
+    </nav>
+
+    <!-- Hamburger -->
+    <button
+      class="hamburger"
+      [class.open]="isMobileMenuOpen"
+      (click)="toggleMobileMenu()"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="isMobileMenuOpen"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
 
-    <div class="nav-links" [class.nav-links-open]="isMobileMenuOpen">
-      <a routerLink="/home" 
-         routerLinkActive="router-link-active" 
-         (click)="closeMobileMenu()">Home</a>
-         
-      <a routerLink="/students" 
-         routerLinkActive="router-link-active" 
-         (click)="closeMobileMenu()">Students List</a>
-         
-      <a routerLink="/add-student" 
-         routerLinkActive="router-link-active" 
-         (click)="closeMobileMenu()">Add New Student</a>
-    </div>
   </div>
-</nav>
+</header>
 
-<hr>
+@if (isMobileMenuOpen) {
+  <div class="nav-overlay" (click)="closeMobileMenu()" aria-hidden="true"></div>
+}
+
 <router-outlet></router-outlet>

@@ -1,78 +1,148 @@
-<div class="student-details-container">
-  <div *ngIf="student; else noStudent" class="fade-in">
-    
-    <div class="header-section">
-      <a routerLink="/students" class="btn-back">← Back to Students</a>
-      <h1>Student Profile</h1>
+@if (student) {
+  <div class="details-page page-enter">
+
+    <!-- Back -->
+    <a routerLink="/students" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to Students
+    </a>
+
+    <!-- Profile Hero -->
+    <div class="profile-hero">
+      <div class="profile-avatar" [class]="student.gender === 'Female' ? 'avatar-f' : 'avatar-m'">
+        {{ student.firstName[0] }}{{ student.lastName[0] }}
+      </div>
+
+      <div class="profile-info">
+        <h1>{{ student.firstName }} {{ student.lastName }}</h1>
+        <p class="profile-meta">{{ student.department }} &nbsp;·&nbsp; {{ getLevelLabel(student.level) }}</p>
+        <div class="profile-badges">
+          <span class="status-badge" [class.active]="student.isActive" [class.inactive]="!student.isActive">
+            {{ student.isActive ? 'Active' : 'Inactive' }}
+          </span>
+          <span class="gpa-badge">
+            GPA {{ student.GPA | number:'1.2-2' }} — {{ getGpaLabel(student.GPA) }}
+          </span>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a [routerLink]="['/edit-student', student.id]" class="btn btn-primary btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit Profile
+        </a>
+      </div>
     </div>
 
-    <div class="table-container">
-      <table class="vertical-table">
-        <tbody>
-          <tr class="table-group-header">
-            <th colspan="2">Personal Information</th>
-          </tr>
-          <tr>
-            <td class="label">Full Name</td>
-            <td class="value">{{ student.firstName }} {{ student.lastName }}</td>
-          </tr>
-          <tr>
-            <td class="label">Age</td>
-            <td class="value">{{ student.age }} Years</td>
-          </tr>
-          <tr>
-            <td class="label">Email Address</td>
-            <td class="value email-text">{{ student.email }}</td>
-          </tr>
-          <tr>
-            <td class="label">Gender</td>
-            <td class="value">{{ student.gender }}</td>
-          </tr>
+    <!-- Info Grid -->
+    <div class="info-grid">
 
-          <tr class="table-group-header">
-            <th colspan="2">Academic Status</th>
-          </tr>
-          <tr>
-            <td class="label">Department</td>
-            <td class="value">{{ student.department }}</td>
-          </tr>
-          <tr>
-            <td class="label">Current Level</td>
-            <td class="value">Level {{ student.level }}</td>
-          </tr>
-          <tr>
-            <td class="label">GPA Score</td>
-            <td class="value">
-              <span class="gpa-pill" [class.high]="student.GPA >= 3.5" [class.low]="student.GPA < 2.5">
-                {{ student.GPA }} / 4.0
+      <!-- Personal -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-icon icon-blue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h2>Personal Information</h2>
+        </div>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>Full Name</dt>
+            <dd>{{ student.firstName }} {{ student.lastName }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Age</dt>
+            <dd>{{ student.age }} years old</dd>
+          </div>
+          <div class="info-row">
+            <dt>Gender</dt>
+            <dd>{{ student.gender || '—' }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Contact -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-icon icon-green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h2>Contact Information</h2>
+        </div>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>Email</dt>
+            <dd class="break-all">
+              <a [href]="'mailto:' + student.email" class="email-link">{{ student.email }}</a>
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt>Phone</dt>
+            <dd>{{ student.phone || '—' }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Address</dt>
+            <dd>{{ student.address || '—' }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>City</dt>
+            <dd>{{ student.city || '—' }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Country</dt>
+            <dd>{{ student.country || '—' }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Academic -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-icon icon-purple">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h2>Academic Information</h2>
+        </div>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>Department</dt>
+            <dd>{{ student.department }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Level</dt>
+            <dd>{{ getLevelLabel(student.level) }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>GPA</dt>
+            <dd>
+              <span class="gpa-badge-detail" [class]="getGpaClass(student.GPA)">
+                {{ student.GPA | number:'1.2-2' }} / 4.00 — {{ getGpaLabel(student.GPA) }}
               </span>
-            </td>
-          </tr>
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt>Enrolled</dt>
+            <dd>{{ student.enrollmentDate | date:'MMMM d, y' }}</dd>
+          </div>
+          <div class="info-row">
+            <dt>Status</dt>
+            <dd>
+              <span class="status-detail" [class.active]="student.isActive" [class.inactive]="!student.isActive">
+                {{ student.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </div>
 
-          <tr class="table-group-header">
-            <th colspan="2">Contact & Location</th>
-          </tr>
-          <tr>
-            <td class="label">Address</td>
-            <td class="value">{{ student.address || 'N/A' }}</td>
-          </tr>
-          <tr>
-            <td class="label">City & Country</td>
-            <td class="value">{{ student.city }}, {{ student.country }}</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
 
-    <div class="action-footer">
-      <button [routerLink]="['/edit-student', student.id]" class="btn-edit">Edit Student Information</button>
-    </div>
   </div>
-
-  <ng-template #noStudent>
-    <div class="error-state">
-      <h2>Student Not Found</h2>
-      <a routerLink="/students" class="btn-back">Return to List</a>
-    </div>
-  </ng-template>
-</div>
+} @else {
+  <div class="not-found page-enter">
+    <span class="not-found-icon">🔍</span>
+    <h2>Student Not Found</h2>
+    <p>The student record you're looking for doesn't exist or may have been removed.</p>
+    <a routerLink="/students" class="btn btn-primary btn-lg">← Back to Students</a>
+  </div>
+}
